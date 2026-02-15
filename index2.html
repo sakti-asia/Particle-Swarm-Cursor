@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Level WebGL Style Cursor</title>
+    <link rel="stylesheet" href="assets/css/style1.css">
+</head>
+<body>
+
+    <svg class="svg-filters">
+        <defs>
+            <filter id="liquidFilter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="warp" id="turbulenceVal"/>
+                <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="30" in="SourceGraphic" in2="warp" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div id="distorter"></div>
+
+    <canvas id="particle-canvas"></canvas>
+
+
+    <section class="hero-section">
+        <h1>Quantum Reality</h1>
+        <p>Gerakkan mouse Anda untuk membengkokkan ruang dan waktu. Dekatkan ke tombol untuk merasakan tarikan gravitasi.</p>
+        
+        <div class="interactive-zone">
+            <a href="#" class="magnetic-btn" data-strength="20">Explore</a>
+            <a href="#" class="magnetic-btn" data-strength="40" style="border-color: var(--neon-secondary); color: var(--neon-secondary);">Initiate</a>
+        </div>
+    </section>
+
+    <script src="assets/js/main1.js"></script>
+</body>
+</html>

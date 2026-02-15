@@ -1,0 +1,113 @@
+:root {
+            --neon-primary: #00f3ff; /* Cyan neon */
+            --neon-secondary: #ff00aa; /* Magenta neon */
+            --bg-color: #080810;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Sembunyikan kursor asli */
+        }
+
+        /* --- LAYERS --- */
+        
+        /* Layer 1: The Distortion Field (Paling Bawah) */
+        #distorter {
+            position: fixed;
+            top: 0; left: 0;
+            width: 200px; height: 200px; /* Ukuran area distorsi */
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            /* MAGIC HAPPENS HERE: Menerapkan filter SVG ke background */
+            backdrop-filter: url(#liquidFilter);
+            -webkit-backdrop-filter: url(#liquidFilter); /* Safari support */
+            opacity: 0.8;
+            transition: width 0.3s, height 0.3s;
+        }
+
+        /* Layer 2: The Particle Canvas (Paling Atas) */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen; /* Agar warna neon menyala */
+        }
+
+        /* --- SVG Filter Definition (Hidden) --- */
+        .svg-filters {
+            position: absolute;
+            visibility: hidden;
+            width: 0; height: 0;
+        }
+
+        /* --- CONTENT STYLES --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #080810 100%);
+        }
+
+        h1 {
+            font-size: 5vw;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            /* Efek teks agar terlihat bagus saat terdistorsi */
+            background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+        }
+
+        p { font-size: 1.2rem; max-width: 600px; text-align: center; margin-bottom: 50px; }
+
+        .interactive-zone {
+            display: flex;
+            gap: 30px;
+        }
+
+        .magnetic-btn {
+            padding: 20px 40px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--neon-primary);
+            color: var(--neon-primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek saat hover (selain kursor) */
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,243,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .magnetic-btn:hover::before { left: 100%; }
+        .magnetic-btn:hover {
+             background: rgba(0,243,255,0.1);
+             box-shadow: 0 0 30px rgba(0,243,255,0.3);
+        }
